@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIELLE · Spatial Audio Reasoning</title>
+<meta name="theme-color" content="#faf9ff">
+<meta name="description" content="Hear how a change in location, timing or count changes the answer. Explore NIELLE, a controllable data engine for spatial audio reasoning from Team NIELLE, third in the ICASSP 2027 RMS-AQA Challenge.">
+<link rel="icon" type="image/svg+xml" href="assets/nielle.svg">
+<link rel="stylesheet" href="style.css">
+<script src="waves.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="library" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-head" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7z M14 2v6h5M8 12h8m-8 4h6"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 6 5 6m11-6h4q0 6-5 6M12 15v6m-5 0h10"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m6 6h5m-11 6v5M1 12h5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-count" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 4v16M19 4v16M2 18 22 6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.5q0-2 2-1l14 8.5q1.4 1 0 2L8 21.5q-2 1-2-1z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 4v16M17 4v16"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M3 17h18l-2.5-4V9a6.5 6.5 0 0 0-13 0v4zM10 20q2 3 4 0M12 2V1"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><path d="m8 11 2-4 4 1 2 4 4 1M14 8l-3 7 4 2 1 5M11 15l-3 5H4"/><circle cx="15" cy="3" r="2"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M19 9h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15.5h8"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18m-4-9h1"/></symbol>
+<symbol id="i-beep" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="15" rx="2"/><path d="M15 5v15m3.5-10v.1m0 4v.1M5 10h6m-6 4h6"/></symbol>
+</defs></svg>
+<a class="skip" href="#listen">Skip to audio demos</a>
+<main>
+<header class="hero" id="top">
+<canvas id="air" aria-hidden="true"></canvas>
+<div class="shell">
+<h1><button class="bloom" aria-label="Animate the Nielle flower" title="Nielle des blés · Corncockle"><img src="assets/nielle.svg" width="96" height="96" alt=""></button>Nielle</h1>
+<p class="subtitle">Scaling Spatial Audio Reasoning via a Controllable Data Engine</p>
+<div class="authors"><span>Shangyue Jia<sup>1,*</sup></span><span>Hao Liang<sup>1,*</sup></span><span>Zhongtian Wei<sup>1</sup></span><span>Yunxiang Chen<sup>3</sup></span><span>Houdun Liu<sup>3</sup></span><span>Su Feng<sup>3</sup></span><span>Liumeng Xue<sup>1,2,†</sup></span></div>
+<div class="aff"><span><sup>1</sup> School of Intelligence Science and Technology, Nanjing University</span><span><sup>2</sup> State Key Laboratory of Novel Software Technology, Nanjing University</span><span><sup>3</sup> Shenzhen Pimei Technology Co., Ltd.</span></div>
+<p class="equal">* Equal contribution &nbsp; &nbsp; † Corresponding author</p>
+<nav><a href="#listen" class="primary"><svg><use href="#i-head"/></svg>Audio demos</a><a id="report" href="https://rmsaqachallenge.github.io/reports/NIELLE_NJU.pdf" target="_blank" rel="noopener"><svg><use href="#i-file"/></svg>Technical report</a><a href="https://rmsaqachallenge.github.io/" target="_blank" rel="noopener"><svg><use href="#i-award"/></svg>Challenge<svg class="mini"><use href="#i-out"/></svg></a></nav>
+</div>
+</header>
+<section class="band" aria-label="Official test results">
+<div class="shell stats">
+<div class="prize"><div class="rank"><svg viewBox="0 0 90 58" aria-hidden="true"><g id="branch"><path d="M31 55Q-2 40 13 6"/><path d="M11 14Q8 6 18 1Q18 8 11 14M8 25Q0 18 3 10Q9 14 8 25M8.5 28Q8 18 17 15Q17 22 8.5 28M11 36Q1 33 1 24Q10 27 11 36M13 39Q9 30 17 26Q20 34 13 39M19 46Q8 46 5 38Q13 37 19 46M21 47Q14 41 21 35Q26 42 21 47M31 53Q21 58 14 49Q24 46 31 53M32 53Q22 50 26 42Q33 44 32 53"/></g><use href="#branch" transform="translate(90 0) scale(-1 1)"/></svg><strong>3<sup>rd</sup></strong></div>
+<div><h2>ICASSP 2027 RMS-AQA Challenge</h2><a href="https://rmsaqachallenge.github.io/leaderboard/" target="_blank" rel="noopener">Official leaderboard <svg class="mini"><use href="#i-out"/></svg></a></div></div>
+<div class="numbers"><div><strong>87.37<small>%</small></strong><span>Stage 1</span></div><div><strong>58.63<small>%</small></strong><span>Stage 2</span></div><div><strong>54.17<small>%</small></strong><span>Grounded Stage 2</span></div></div>
+</div></section>
+<section class="shell section" id="listen">
+<div class="lead"><h2>Listen to the scene</h2><div class="controls" aria-label="Choose a listening task" role="group"><button data-id="0" aria-pressed="true"><svg><use href="#i-aim"/></svg>Direction</button><button data-id="1" aria-pressed="false"><svg><use href="#i-clock"/></svg>Order</button><button data-id="2" aria-pressed="false"><svg><use href="#i-count"/></svg>Counting</button></div></div>
+<p class="intro">Listen with headphones. Answer both questions, then switch scenes to hear what changes.</p>
+<div class="lab">
+<div class="lab-left">
+<div class="mapbar"><div class="switch" role="group" aria-label="Scene variant"><button aria-pressed="true" data-scene="a">Scene A</button><button aria-pressed="false" data-scene="b">Scene B</button></div>
+<button id="view" aria-pressed="true"><svg><use href="#i-aim"/></svg><span>Hide map</span></button></div>
+<div class="stage">
+<svg id="space" viewBox="0 0 540 244" role="img" aria-label="Illustrative overhead map of sound sources around the listener">
+<defs><linearGradient id="orb" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8e0ff"/></linearGradient><radialGradient id="halo"><stop stop-color="#bbe4ff" stop-opacity=".42"/><stop offset="1" stop-color="#dfd5ff" stop-opacity="0"/></radialGradient></defs>
+<g transform="translate(270 122)">
+<ellipse rx="260" ry="126" fill="url(#halo)"/><g class="grid"><ellipse rx="219" ry="101"/><ellipse rx="164" ry="76"/><ellipse rx="110" ry="51"/><ellipse rx="57" ry="27"/><path d="M-228 0H228M0 -105V106M-155 -71 155 71M155 -71 -155 71"/></g><g id="ticks"></g>
+<g class="cardinals"><text x="-249" y="4">L</text><text x="249" y="4">R</text><text y="-111">FRONT</text><text y="120">BACK</text></g></g>
+<g id="routes"></g>
+<g id="listener" transform="translate(270 122)"><circle r="33" fill="#ffffff50"/><circle r="24" fill="url(#orb)"/><path d="M-5 -29L0 -37 5 -29Z" fill="white"/><svg x="-13" y="-13" viewBox="0 0 24 24" width="26" height="26" class="glyph"><use href="#i-head"/></svg><text y="45">You</text></g>
+<g id="emitters"></g>
+</svg>
+<div id="blind" hidden><svg><use href="#i-head"/></svg>Listening without visual cues</div>
+</div>
+<div class="transport"><button id="play" aria-label="Play audio"><svg><use href="#i-play"/></svg></button><div class="wave"><canvas id="waveform" aria-hidden="true"></canvas><input id="seek" type="range" min="0" max="10" step=".01" value="0" aria-label="Audio position in seconds"></div><output id="time">0:00 / 0:10</output></div>
+<audio id="audio" preload="metadata"></audio>
+</div>
+<div class="quiz"><div class="qtop"><span id="progress"></span><button id="reset" aria-label="Restart questions"><svg><use href="#i-reset"/></svg>Reset</button></div>
+<div aria-live="polite" id="ask"><h3 id="question"></h3><div id="choices"></div><div id="review"></div></div>
+<div class="qfooter"><button id="reveal">Show answers</button><button id="next" class="primary" disabled>Next question →</button></div></div>
+</div>
+<p id="listenNote">These stereo examples illustrate our scene design. The map is schematic and the answers come from the scene plan.</p>
+</section>
+<section class="section shell study" id="method">
+<h2>How NIELLE works</h2>
+<p>When a sound moves from left to right, the list of events stays the same. The answer to “Where did it come from?” changes. NIELLE builds training examples around these controlled differences.</p>
+<figure><img src="assets/pipeline.png" width="1900" height="498" alt="NIELLE selects and trims individual sound clips, places each event in space and time, then renders audio and two linked questions. The lower panel shows six reasoning categories." loading="lazy"></figure>
+<div class="methodtext"><div><h3>One plan for audio and answers</h3><p>We organize six reasoning categories into 42 question subtypes. A scene plan specifies when each sound occurs and where its source moves. It drives both four-channel first-order Ambisonics rendering and the answers to two linked questions. We generated <b>450,000 clips</b> covering 1,250 hours and <b>900,000 question–answer pairs</b>.</p></div>
+<div><h3>Spatial and semantic tokens</h3><p>FireRedAudio encodes the omnidirectional channel. A separate spatial encoder processes all four channels. We prepend 125 spatial tokens to 125 semantic tokens, so the model can use both streams to identify events and answer the follow-up. On the official test set, it answered both questions correctly on <b>1,625 of 3,000 pairs</b>.</p></div></div>
+</section>
+<footer><div class="shell"><p>Demo audio combines original synthesized effects with Steam Audio renders of a <a href="https://freesound.org/s/218317/">doorbell</a> and a <a href="https://freesound.org/s/422816/">microwave beep</a> from Freesound (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). These are illustrative scenes, not challenge recordings or model predictions.</p><a href="#top">Back to top ↑</a></div></footer>
+</main>
+</body></html>
