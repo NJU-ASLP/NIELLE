@@ -52,3 +52,8 @@ footer{background:#f7f6fb;color:#68617d;font-size:13px;line-height:1.65;padding-
 @media(max-width:480px){h1{font-size:69px}.hero nav a svg{display:none}.hero nav a{padding:9px 12px;font-size:12px}.hero nav a:first-child svg{display:block;width:15px}.rank{width:56px}.prize h2{font-size:15px}.prize{gap:7px}.numbers strong{font-size:22px}.numbers span{font-size:11px}#choices button{font-size:14px}.lab-left{padding:13px}.quiz{padding:19px 16px}.controls button{gap:4px;font-size:13px}.switch button{font-size:12px}#view{font-size:12px}.mapbar{gap:4px}.primary{padding:10px 13px}#listenNote{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(max-width:480px){#space .source text{font-size:15px}#listener text{font-size:13px}#space .cardinals text{font-size:12px}}
+
+.authors{flex-direction:column;row-gap:5px}
+.byline{display:flex;align-items:baseline;justify-content:center;gap:clamp(9px,1.55vw,23px)}
+@media(max-width:540px){.byline{font-size:clamp(11px,3.22vw,15px);letter-spacing:-.015em;gap:1.85vw}.authors{row-gap:6px}.authors sup{margin-left:1px}}
+@media(max-width:359px){.byline{font-size:3.2vw;gap:1.3vw}}
